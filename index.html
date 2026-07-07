@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>Learner's Lane — Open-World Driving School</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<canvas id="c"></canvas>
+
+<div id="banner" class="hidden"><span class="step" id="stepLabel"></span><span id="bannerText"></span></div>
+<div id="hint" class="hidden"><b>↑</b>gas <b>↓</b>brake/reverse <b>←</b><b>→</b>steer <b>Space</b>handbrake <b>R</b>retry</div>
+<button id="pauseBtn" class="hidden">☰ Menu</button>
+
+<div id="hud" class="hidden">
+  <div class="gauge"><div class="num" id="speed">0</div><div class="lbl">km/h</div></div>
+  <div class="gear" id="gear">N</div>
+  <div class="gauge"><div class="num" id="objNum">0</div><div class="lbl" id="objLbl">Stars</div></div>
+</div>
+
+<!-- GARAGE -->
+<div class="overlay" id="garage">
+  <div class="card">
+    <div class="plate"><span>L</span></div>
+    <h1>Choose your ride</h1>
+    <div class="sub">Every vehicle drives differently — try a few!</div>
+    <div class="tabs">
+      <div class="tab active" data-cls="car">🚗 Cars</div>
+      <div class="tab" data-cls="bike">🏍️ Bikes</div>
+    </div>
+    <div class="grid" id="vehicleGrid"></div>
+    <button class="btn" id="toMaps">Next: pick a map →</button>
+  </div>
+</div>
+
+<!-- MAP SELECT -->
+<div class="overlay hidden" id="mapselect">
+  <div class="card">
+    <div class="plate"><span>L</span></div>
+    <h1>Where do you want to drive?</h1>
+    <div class="sub">Big open maps — explore freely or take a guided lesson</div>
+    <div class="modeToggle" id="modeToggle">
+      <button class="on" data-mode="lesson">🎓 Lessons</button>
+      <button data-mode="free">🗺️ Free Drive</button>
+    </div>
+    <div class="grid" id="mapGrid"></div>
+    <div class="row">
+      <button class="btn ghost" id="backGarage">← Change vehicle</button>
+      <button class="btn" id="startDrive">Start driving →</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAUSE -->
+<div class="overlay hidden" id="pause">
+  <div class="card">
+    <div class="plate"><span>P</span></div>
+    <h1>Paused</h1>
+    <div class="sub" id="pauseInfo"></div>
+    <div class="row">
+      <button class="btn" id="resume">▶ Resume</button>
+      <button class="btn ghost" id="changeMap">🗺️ Change map</button>
+      <button class="btn ghost" id="changeCar">🚗 Change vehicle</button>
+    </div>
+  </div>
+</div>
+
+<!-- WIN -->
+<div class="overlay hidden" id="win">
+  <div class="card">
+    <div class="plate"><span>P</span></div>
+    <h1 style="color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.15)">Lesson complete! 🎉</h1>
+    <div class="sub" style="color:#fff;opacity:.95" id="winInfo">You drove the route, obeyed the light, and parked perfectly.</div>
+    <div class="row">
+      <button class="btn" id="freeRoam">🗺️ Free roam this map</button>
+      <button class="btn ghost" id="winMaps">Pick another map</button>
+    </div>
+  </div>
+</div>
+
+  <!-- Game code, loaded in dependency order.
+       core → shared state → data (vehicles, maps) → render → game loop → UI/boot -->
+  <script src="js/core.js"></script>
+  <script src="js/vehicles.js"></script>
+  <script src="js/maps.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>
